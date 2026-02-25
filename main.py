@@ -132,6 +132,9 @@ def get_history(request: Request):
 
 if __name__ == "__main__":
     import uvicorn
+    import os
+    # Read the dynamic PORT provided by the hosting platform (defaults to 8000 for local dev)
+    port = int(os.environ.get("PORT", 8000))
     # 0.0.0.0 binds to all network interfaces allowing external devices to connect
-    uvicorn.run(app, host="0.0.0.0", port=8000)
+    uvicorn.run(app, host="0.0.0.0", port=port)
 
